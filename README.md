@@ -1,6 +1,18 @@
 # RSU App Móvil
 
-Aplicación Android del sistema RSU para consultar información de recolección y visualizar rutas en el mapa. La app se conecta al servicio web publicado en Railway.
+Aplicación Android del sistema RSU para consultar información de recolección y visualizar rutas en el mapa.
+
+## API y servidor
+
+La app consume la API Laravel del [proyecto web RSU](https://github.com/ethel1312/rsu_project/tree/Walt). Las rutas de la app móvil están bajo `/api/mobile` y sus controladores están en ese repositorio, dentro de `app/Http/Controllers/Mobile`.
+
+La API está publicada en Railway en:
+
+```text
+https://rsuproject-production.up.railway.app
+```
+
+La guía para desplegar la API y configurar su base de datos está en [`docs/app-movil.md`](https://github.com/ethel1312/rsu_project/blob/Walt/docs/app-movil.md) del repositorio web. El servicio Railway configurado actualmente publica la API móvil; la app Android se distribuye por separado como APK.
 
 ## Requisitos
 
@@ -16,7 +28,7 @@ Aplicación Android del sistema RSU para consultar información de recolección 
 3. Selecciona un emulador o conecta un teléfono con la depuración USB habilitada.
 4. Ejecuta la configuración `app` desde Android Studio.
 
-La dirección predeterminada del servicio web está configurada en `app/src/main/java/com/example/rsu_app_movile/MobileApi.kt`. Para usar otro servidor, actualiza esa dirección y vuelve a compilar la aplicación.
+La dirección predeterminada de la API está configurada en `app/src/main/java/com/example/rsu_app_movile/MobileApi.kt`. Para usar otro servidor, actualiza esa dirección base (sin añadir `/api`) y vuelve a compilar la aplicación.
 
 ## Generar APK para instalar o distribuir
 
